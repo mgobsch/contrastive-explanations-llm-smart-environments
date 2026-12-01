@@ -28,7 +28,7 @@ Four LLMs and two prompting strategies (P1 zero-shot, P2 few-shot) were evaluate
 | `evaluation/` | `evaluate_faithfulness.py` (faithfulness rubric F1–F5 + hallucination flags), `ground_truth.json` (reference per test case), `foil_reference_table.xlsx` | Section 5.1 |
 | `results/selection/` | all 216 generated explanations (`1_generated_explanations.xlsx`), faithfulness scores and hallucination flags (`2_faithfulness_scores.xlsx`, summary in `2_faithfulness_analysis.pdf`), contrastive quality and accessibility ratings (`3_quality_ratings.xlsx`) | Section 5.1 |
 | `study/` | the user study web page (`index.html`), the Google Apps Script that saved the answers (`Code.gs`), study documentation (`README.md`) | Section 5.2 |
-| `results/user_study/` | anonymised study data (`study_data.xlsx`) and all analyses (`study_analysis.xlsx`) | Section 5.2, Ch. 6 |
+| `results/user_study/` | anonymised study data (`study_data.xlsx`) and all analyses (`study_analysis.xlsx`) | Section 5.2, Ch. 6 | `analysis/evidence_status/` | secondary analysis grouping the explanations by the evidence status of their foil (`evidence_analysis.py`, results in `results/`) | PerCom 2027 WiP paper |
 
 ## Running the code
 
@@ -56,6 +56,10 @@ python evaluate_faithfulness.py --help
 - Preview (nothing is saved): https://mgobsch.github.io/contrastive-explanations-llm-smart-environments/study/?preview=1
 
 The study is closed. The published data contain no LimeSurvey response IDs and no exact start or end times; participants are identified only by a running number (`pid`).
+
+## Follow-up analysis
+
+analysis/evidence_status/ contains a secondary analysis of the data in this repository for the paper Inventing the Past: Missing Event History and LLM-Hallucinated Explanations in Smart Environments (Sadeghi and Gobsch, PerCom 2027 Work-in-Progress). It classifies each explained foil as explainable from the supplied device states or dependent on unavailable event history, and relates this to the hallucination flags and the participants' expectations. Run it with python3 analysis/evidence_status/evidence_analysis.py; see its README for details.
 
 ## Not included
 
