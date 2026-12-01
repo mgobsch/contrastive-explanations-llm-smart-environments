@@ -1,0 +1,13 @@
+model_short,config,expected_foil_match_pct,flagged,n
+DeepSeek,C1,71.3,5,9
+DeepSeek,C2,64.4,3,9
+DeepSeek,C3,25.3,0,9
+GPT-OSS,C1,71.3,3,9
+GPT-OSS,C2,64.4,4,9
+GPT-OSS,C3,57.5,3,9
+Gemma,C1,71.3,3,9
+Gemma,C2,71.3,3,9
+Gemma,C3,50.2,1,9
+Mistral,C1,71.3,6,9
+Mistral,C2,50.6,3,9
+Mistral,C3,50.6,1,9

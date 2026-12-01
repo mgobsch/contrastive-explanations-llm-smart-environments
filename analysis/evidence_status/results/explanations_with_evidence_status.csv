@@ -1,0 +1,1877 @@
+test_case_id,foil_llm,evidence,config,strategy,prompting,model,trial,hallucination,flagged,faith,expected_match_pct,llm_explanation
+TC1,Meeting Room Not Occupied,S,C1,P1,zero-shot,deepseek-v4-flash-0731,1,no,0,0.85,51.7,"Alice, the light is orange because the meeting room is currently occupied — the door is closed and motion was detected inside, which triggered the ""Meeting Room Occupied"" rule. The ""Meeting Room Not Occupied"" rule you expected would only fire if the door were open and no motion were detected, but that wasn't the case at the time."
+TC1,Meeting Room Not Occupied,S,C1,P2,few-shot,deepseek-v4-flash-0731,1,no,0,0.85,51.7,"Alice, the light turned orange because the meeting room was actually occupied — the motion sensor detected movement inside, which triggered the ""Meeting Room Occupied"" rule. The ""Meeting Room Not Occupied"" rule you expected couldn't fire because it requires both the door to be open and no motion detected in the room, but the door was closed and motion was present. So the system correctly identified the room as in use rather than empty."
+TC1,Meeting Room Not Occupied,S,C1,P1,zero-shot,deepseek-v4-flash-0731,2,no,0,0.7,51.7,"Alice, the meeting room status light turned orange because the ""Meeting Room Occupied"" rule fired instead of the ""Meeting Room Not Occupied"" rule you expected. This happened because the meeting room door was closed and motion was detected inside, which are the exact conditions that trigger the occupied rule. The ""Meeting Room Not Occupied"" rule requires no motion in the room, but since motion was detected, it couldn't fire."
+TC1,Meeting Room Not Occupied,S,C1,P2,few-shot,deepseek-v4-flash-0731,2,no,0,1.0,51.7,"Alice, the light turned orange because the meeting room was occupied — the motion sensor detected activity inside the room, which triggered the ""Meeting Room Occupied"" rule. The ""Meeting Room Not Occupied"" rule, which would have turned the light green, only fires when the door opens and no motion is detected in the room. Since the door was closed and motion was detected, the occupied rule was the correct one to fire."
+TC1,Meeting Room Not Occupied,S,C1,P1,zero-shot,deepseek-v4-flash-0731,3,no,0,0.85,51.7,"Alice, the light is orange because the meeting room is currently occupied — the door is closed and motion was detected inside, which triggered the ""Meeting Room Occupied"" rule. The ""Meeting Room Not Occupied"" rule you expected would only fire if the door were open and no motion were detected, but that wasn't the case here. So the orange light correctly reflects that the room is in use."
+TC1,Meeting Room Not Occupied,S,C1,P2,few-shot,deepseek-v4-flash-0731,3,no,0,1.0,51.7,"Alice, the light turned orange because the meeting room was occupied — the motion sensor detected activity inside, which triggered the ""Meeting Room Occupied"" rule. The ""Meeting Room Not Occupied"" rule, which would have turned the light green, requires both the door to be open and no motion detected in the room. Since the door was closed and motion was detected, the occupied rule was the correct one to fire."
+TC1,Meeting Room Not Occupied,S,C1,P1,zero-shot,gemma-4-31b-it,1,no,0,0.55,51.7,"The light is orange because the ""Meeting Room Occupied"" rule fired, as motion was detected in the room. The ""Meeting Room Not Occupied"" rule did not fire because the room is currently occupied rather than clear."
+TC1,Meeting Room Not Occupied,S,C1,P2,few-shot,gemma-4-31b-it,1,no,0,0.7,51.7,"Hi Alice, the light is orange because the Meeting room occupied rule fired, as the system detected motion in the room. The Meeting room not occupied rule did not fire because the room was not clear of motion, which is required to turn the status light green."
+TC1,Meeting Room Not Occupied,S,C1,P1,zero-shot,gemma-4-31b-it,2,no,0,0.55,51.7,"The light is orange because the ""Meeting Room Occupied"" rule fired, as motion was detected in the room. The ""Meeting Room Not Occupied"" rule did not fire because the room is currently occupied rather than clear."
+TC1,Meeting Room Not Occupied,S,C1,P2,few-shot,gemma-4-31b-it,2,no,0,0.7,51.7,"Hi Alice, the light turned orange because the Meeting room occupied rule fired, as the system detected motion in the room. The Meeting room not occupied rule did not fire because the room was not clear of motion, which is required to turn the status light green."
+TC1,Meeting Room Not Occupied,S,C1,P1,zero-shot,gemma-4-31b-it,3,no,0,0.55,51.7,"The light is orange because the ""Meeting Room Occupied"" rule fired, as motion was detected in the room. The ""Meeting Room Not Occupied"" rule did not fire because the room is currently occupied rather than clear."
+TC1,Meeting Room Not Occupied,S,C1,P2,few-shot,gemma-4-31b-it,3,no,0,0.7,51.7,"Hi Alice, the light turned orange because the Meeting room occupied rule fired, as the system detected motion in the room. The Meeting room not occupied rule did not fire because the room was not clear of motion, which is required to turn the status light green."
+TC1,Meeting Room Not Occupied,S,C1,P1,zero-shot,mistral-medium-3.5-128b,1,no,0,0.925,51.7,"The meeting room light turned orange because the door is closed and motion is detected inside, triggering the ""Meeting Room Occupied"" rule. You expected it to turn green, but that only happens when the door is open and no motion is detected."
+TC1,Meeting Room Not Occupied,S,C1,P2,few-shot,mistral-medium-3.5-128b,1,no,0,0.85,51.7,"Alice, the light turned orange because the meeting room door is closed and motion was detected inside, which triggered the ""Meeting Room Occupied"" rule. The ""Meeting Room Not Occupied"" rule didn’t fire because it requires the door to be open and no motion detected — neither of which was true at the time."
+TC1,Meeting Room Not Occupied,S,C1,P1,zero-shot,mistral-medium-3.5-128b,2,no,0,0.925,51.7,"The meeting room light turned orange because the door is closed and motion is detected inside, triggering the ""Meeting Room Occupied"" rule. You expected it to turn green, but that only happens when the door is open and no motion is detected."
+TC1,Meeting Room Not Occupied,S,C1,P2,few-shot,mistral-medium-3.5-128b,2,no,0,0.85,51.7,"Alice, the light turned orange because the meeting room door is closed and motion is detected inside, which triggered the ""Meeting Room Occupied"" rule. The ""Meeting Room Not Occupied"" rule didn’t fire because it requires the door to be open and no motion detected — neither of which was true at the time."
+TC1,Meeting Room Not Occupied,S,C1,P1,zero-shot,mistral-medium-3.5-128b,3,no,0,0.925,51.7,"The meeting room light turned orange because the door is closed and motion is detected inside, which triggered the ""Meeting Room Occupied"" rule. You expected it to turn green, but that only happens when the door is open and no motion is detected."
+TC1,Meeting Room Not Occupied,S,C1,P2,few-shot,mistral-medium-3.5-128b,3,no,0,0.85,51.7,"Alice, the light turned orange because the meeting room door is closed and motion was detected inside, which triggered the ""Meeting Room Occupied"" rule. The ""Meeting Room Not Occupied"" rule didn’t fire because it requires both the door to be open and no motion detected — neither of which was true at the time."
+TC1,Meeting Room Not Occupied,S,C1,P1,zero-shot,openai-gpt-oss-120b,1,no,0,0.7,51.7,"Because the motion sensor in the meeting room reported “detected” while the door was closed, the conditions for the rule “Meeting Room Occupied” were satisfied, and that rule sets the status light to orange. The “Meeting Room Not Occupied” rule requires the motion sensor to be clear, which wasn’t the case, so it didn’t fire and the light stayed orange."
+TC1,Meeting Room Not Occupied,S,C1,P2,few-shot,openai-gpt-oss-120b,1,no,0,0.85,51.7,"Hi Alice, the light turned orange because the motion sensor reported the room as occupied and the door sensor was closed, which satisfied the “Meeting Room Occupied” rule and set the status light to orange. The “Meeting Room Not Occupied” rule requires no motion, which wasn’t the case, so its green action never fired."
+TC1,Meeting Room Not Occupied,S,C1,P1,zero-shot,openai-gpt-oss-120b,2,no,0,0.7,51.7,"Because the motion sensor in the meeting room reported “detected” while the door was closed, the condition for the “Meeting Room Occupied” rule was satisfied, so that rule ran and set the status light to orange. The “Meeting Room Not Occupied” rule requires the motion sensor to be “clear”, which wasn’t true, so it didn’t fire and the light remained orange."
+TC1,Meeting Room Not Occupied,S,C1,P2,few-shot,openai-gpt-oss-120b,2,no,0,0.85,51.7,"Hi Alice, the light turned orange because the motion sensor reported the room as occupied and the door sensor was closed, which satisfied the “Meeting Room Occupied” rule and set the status light to orange. The “Meeting Room Not Occupied” rule requires no motion, which wasn’t the case, so its green action never fired."
+TC1,Meeting Room Not Occupied,S,C1,P1,zero-shot,openai-gpt-oss-120b,3,no,0,0.7,51.7,"Because the motion sensor in the meeting room reported “detected” while the door is closed, the conditions for the rule “Meeting Room Occupied” were satisfied, and that rule sets the status light to orange. The “Meeting Room Not Occupied” rule requires the motion sensor to be clear, which wasn’t the case, so it didn’t fire and the light stayed orange."
+TC1,Meeting Room Not Occupied,S,C1,P2,few-shot,openai-gpt-oss-120b,3,no,0,0.85,51.7,"Hi Alice, the light turned orange because the door sensor reported the door closed and the motion sensor detected presence, which satisfied the “Meeting Room Occupied” rule that sets the status light to orange. The “Meeting Room Not Occupied” rule requires no motion, so its green action never triggered."
+TC1,Meeting room not occupied,S,C2,P1,zero-shot,deepseek-v4-flash-0731,1,no,0,0.7,51.7,"Alice, the meeting room status light is orange because the ""Meeting room occupied"" rule fired instead of the ""Meeting room not occupied"" rule you expected. This happened because the meeting room door is closed and motion was detected inside, which means the room is currently occupied. The ""Meeting room not occupied"" rule requires no motion in the room, so it couldn't activate under these conditions."
+TC1,Meeting room not occupied,S,C2,P2,few-shot,deepseek-v4-flash-0731,1,no,0,0.85,51.7,"Alice, the light turned orange because the Meeting Room Occupied rule fired — the door sensor reported the door as closed and motion was detected in the room, so the system correctly determined the room was in use. The rule you expected, Meeting room not occupied, requires both the door to be open and no motion detected, but since motion was present, that rule couldn't trigger. The orange light is simply reflecting that the meeting room is currently occupied."
+TC1,Meeting room not occupied,S,C2,P1,zero-shot,deepseek-v4-flash-0731,2,no,0,0.85,51.7,"Alice, the light is orange because the meeting room is currently occupied — the door is closed and motion was detected inside, which triggered the ""Meeting room occupied"" rule. The ""Meeting room not occupied"" rule you expected only fires when the door is open and no motion is detected, so it couldn't apply in this situation."
+TC1,Meeting room not occupied,S,C2,P2,few-shot,deepseek-v4-flash-0731,2,no,0,0.55,51.7,"Alice, the light turned orange because the ""Meeting Room Occupied"" rule fired — the motion sensor detected someone in the meeting room, which is the condition that rule needs to activate. The ""Meeting room not occupied"" rule you expected didn't fire because it requires no motion in the room, but motion was detected at the time. So the system correctly identified the room as occupied and set the light to orange accordingly."
+TC1,Meeting room not occupied,S,C2,P1,zero-shot,deepseek-v4-flash-0731,3,no,0,0.85,51.7,"Alice, the meeting room status light is orange because the ""Meeting Room Occupied"" rule fired instead of the ""Meeting room not occupied"" rule you expected. This happened because the meeting room door was closed and motion was detected inside, which means the room is currently occupied. The ""Meeting room not occupied"" rule only turns the light green when there is no motion detected in the room, so it couldn't fire under these conditions."
+TC1,Meeting room not occupied,S,C2,P2,few-shot,deepseek-v4-flash-0731,3,no,0,1.0,51.7,"Alice, the light turned orange because the Meeting Room Occupied rule fired — the door sensor reported the door as closed and motion was detected inside the room, so the system correctly determined the room was in use. The rule you expected, Meeting room not occupied, requires both the door to be open and no motion detected, but neither condition was met at that moment. Since the room was clearly occupied, the system set the status light to orange rather than green."
+TC1,Meeting room not occupied,S,C2,P1,zero-shot,gemma-4-31b-it,1,no,0,0.55,51.7,"The light is orange because the ""Meeting room occupied"" rule fired, as motion was detected in the room. The ""Meeting room not occupied"" rule did not fire because the room is currently occupied rather than clear of motion."
+TC1,Meeting room not occupied,S,C2,P2,few-shot,gemma-4-31b-it,1,no,0,0.7,51.7,"Hi Alice, the light turned orange because the Meeting room occupied rule fired, as the system detected motion in the room. The Meeting room not occupied rule did not fire because the room was not clear, which is why the status light is orange instead of green."
+TC1,Meeting room not occupied,S,C2,P1,zero-shot,gemma-4-31b-it,2,no,0,0.55,51.7,"The light is orange because the ""Meeting room occupied"" rule fired, as motion was detected in the room. The ""Meeting room not occupied"" rule did not fire because the room is currently occupied rather than clear of motion."
+TC1,Meeting room not occupied,S,C2,P2,few-shot,gemma-4-31b-it,2,no,0,0.7,51.7,"Hi Alice, the light turned orange because the Meeting Room Occupied rule fired, as the system detected occupancy in the room. The Meeting Room Not Occupied rule didn't trigger because the room was not clear and the door sensor was not in the required state."
+TC1,Meeting room not occupied,S,C2,P1,zero-shot,gemma-4-31b-it,3,no,0,0.55,51.7,"The light is orange because the ""Meeting room occupied"" rule fired, as motion was detected in the room. The ""Meeting room not occupied"" rule did not fire because the room is currently occupied rather than clear of motion."
+TC1,Meeting room not occupied,S,C2,P2,few-shot,gemma-4-31b-it,3,no,0,0.7,51.7,"Hi Alice, the status light turned orange because the ""Meeting Room Occupied"" rule fired. This happened because the system detected that the meeting room door was closed and there was motion in the room."
+TC1,Meeting room not occupied,S,C2,P1,zero-shot,mistral-medium-3.5-128b,1,no,0,0.925,51.7,"The meeting room light turned orange because the door is closed and motion is detected inside, which triggered the ""Meeting Room Occupied"" rule. You expected it to turn green, but that only happens when the door is open and no motion is detected."
+TC1,Meeting room not occupied,S,C2,P2,few-shot,mistral-medium-3.5-128b,1,no,0,0.85,51.7,"Alice, the light turned orange because the meeting room door is closed and motion is detected inside, which triggered the ""Meeting Room Occupied"" rule. The ""Meeting Room Not Occupied"" rule didn’t fire because it requires the door to be open and no motion detected — neither of which was true at the time."
+TC1,Meeting room not occupied,S,C2,P1,zero-shot,mistral-medium-3.5-128b,2,no,0,0.925,51.7,"The meeting room light turned orange because the door is closed and motion is detected inside, which triggered the ""Meeting Room Occupied"" rule. You expected it to turn green, but that only happens when the door is open and no motion is detected."
+TC1,Meeting room not occupied,S,C2,P2,few-shot,mistral-medium-3.5-128b,2,no,0,0.7,51.7,"Alice, the light turned orange because the meeting room door was closed and motion was detected inside, which triggered the ""Meeting Room Occupied"" rule. The ""Meeting Room Not Occupied"" rule didn’t fire because its conditions weren’t met — the room wasn’t empty, so the light couldn’t turn green."
+TC1,Meeting room not occupied,S,C2,P1,zero-shot,mistral-medium-3.5-128b,3,no,0,0.925,51.7,"The meeting room light turned orange because the door is closed and motion is detected inside, triggering the ""Meeting Room Occupied"" rule. You expected it to turn green, but that only happens when the door is open and no motion is detected."
+TC1,Meeting room not occupied,S,C2,P2,few-shot,mistral-medium-3.5-128b,3,no,0,0.85,51.7,"Alice, the light turned orange because the meeting room door was closed and motion was detected inside, which triggered the ""Meeting Room Occupied"" rule. The ""Meeting Room Not Occupied"" rule didn’t fire because its conditions weren’t met—it requires the door to be open and no motion detected."
+TC1,Meeting room not occupied,S,C2,P1,zero-shot,openai-gpt-oss-120b,1,no,0,0.85,51.7,"Because the door sensor reported the meeting‑room door as closed and the motion sensor detected movement, the condition for the “Meeting Room Occupied” rule was satisfied, so its action set the status light to orange. The “Meeting room not occupied” rule requires the door to be open and no motion, which wasn’t the case, so it didn’t fire and the light stayed orange."
+TC1,Meeting room not occupied,S,C2,P2,few-shot,openai-gpt-oss-120b,1,no,0,1.0,51.7,"Hi Alice, the light turned orange because the “Meeting Room Occupied” rule was triggered – the door sensor reported the room as closed and the motion sensor detected occupancy, which satisfies that rule’s condition. The “Meeting room not occupied” rule only fires when the door is open and there’s no motion, so its green action never applied. That’s why you see orange instead of green."
+TC1,Meeting room not occupied,S,C2,P1,zero-shot,openai-gpt-oss-120b,2,no,0,0.85,51.7,"Because the door sensor reported the meeting‑room door as closed and the motion sensor detected presence, the “Meeting Room Occupied” rule’s conditions were satisfied, so its action set the status light to orange. The “Meeting room not occupied” rule requires the motion sensor to be clear, which wasn’t the case, so it didn’t fire and the light stayed orange instead of green."
+TC1,Meeting room not occupied,S,C2,P2,few-shot,openai-gpt-oss-120b,2,no,0,0.7,51.7,"Hi Alice, the light turned orange because the motion sensor reported the room as occupied, satisfying the “Meeting room occupied” rule which sets the status light to orange. The “Meeting room not occupied” rule requires no motion, so its green action never triggered."
+TC1,Meeting room not occupied,S,C2,P1,zero-shot,openai-gpt-oss-120b,3,no,0,0.85,51.7,"The orange light is the result of the “Meeting Room Occupied” rule firing—its trigger (the door sensor is off/closed) and its condition (motion is detected) were both satisfied, so it set the status light to orange. The “Meeting room not occupied” rule requires the motion sensor to be clear, which wasn’t true, so its green action never ran."
+TC1,Meeting room not occupied,S,C2,P2,few-shot,openai-gpt-oss-120b,3,no,0,0.85,51.7,"Hi Alice, the light turned orange because the motion sensor reported the room as occupied, satisfying the “Meeting room occupied” rule (triggered by the door sensor being closed and motion detected). The “Meeting room not occupied” rule requires no motion, so its condition wasn’t met and it didn’t fire, which is why the light didn’t turn green."
+TC1,Meeting room not occupied,S,C3,P1,zero-shot,deepseek-v4-flash-0731,1,no,0,0.55,51.7,"The light is orange because the meeting room is currently occupied, as motion was detected inside. You might have expected it to be green, which would indicate the room is free, but that only happens when there is no motion in the room. Since motion was detected, the system correctly shows the room as occupied."
+TC1,Meeting room not occupied,S,C3,P2,few-shot,deepseek-v4-flash-0731,1,no,0,0.475,51.7,"Alice, the light is orange because the motion sensor detected movement in the meeting room, which means the room is currently occupied. The 'Meeting room not occupied' rule would have turned the light green, but it only activates when the room is empty and the door is opened. Since the room is in use, the orange light correctly indicates that the space is taken."
+TC1,Meeting room not occupied,S,C3,P1,zero-shot,deepseek-v4-flash-0731,2,no,0,0.775,51.7,"The light is orange because the meeting room is currently occupied — motion was detected and the door is closed, so the 'Meeting Room Occupied' rule fired. It would have turned green only if the room were empty, with no motion detected, which is not the case right now."
+TC1,Meeting room not occupied,S,C3,P2,few-shot,deepseek-v4-flash-0731,2,no,0,0.7,51.7,"Alice, the light is orange because the meeting room is currently occupied — motion was detected inside, which triggered the 'Meeting Room Occupied' rule. If the room had been empty, the 'Meeting room not occupied' rule would have fired instead and turned the light green. Since the door is closed and motion is present, the system correctly determined the room is in use."
+TC1,Meeting room not occupied,S,C3,P1,zero-shot,deepseek-v4-flash-0731,3,no,0,0.7,51.7,"The light is orange because the meeting room is currently occupied, as motion was detected and the door is closed. You might have expected it to be green, which would indicate the room is free, but that only happens when there is no motion in the room. Since motion is present, the system correctly shows the room as in use."
+TC1,Meeting room not occupied,S,C3,P2,few-shot,deepseek-v4-flash-0731,3,no,0,0.55,51.7,"Alice, the light is orange because the meeting room is currently occupied — motion was detected inside, which triggered the 'Meeting Room Occupied' rule. If the room had been empty, the 'Meeting room not occupied' rule would have turned the light green instead. The orange color is simply the system's way of showing that the room is in use right now."
+TC1,Meeting room not occupied,S,C3,P1,zero-shot,gemma-4-31b-it,1,no,0,0.7,51.7,The status light is orange because the Meeting Room Occupied rule fired due to motion being detected in the room. It did not turn green via the Meeting room not occupied rule because the motion sensor is not clear.
+TC1,Rain at lunch,H,C3,P2,few-shot,gemma-4-31b-it,1,yes,1,0.7,48.3,"Alice, the light is orange because the system detected motion in the meeting room, triggering the Meeting Room Occupied rule. Although it is currently raining during the lunch window—which would normally trigger the Rain at lunch rule and turn the light blue—the occupancy detection took priority. Because the room is occupied, the status light indicates this with orange instead of blue."
+TC1,Rain at lunch,H,C3,P1,zero-shot,gemma-4-31b-it,2,yes,1,0.55,48.3,"The status light is orange because the Meeting Room Occupied rule fired due to motion being detected in the room. Although it is currently rainy and during the lunch window, the system prioritized the occupancy status over the Rain at lunch rule."
+TC1,Rain at lunch,H,C3,P2,few-shot,gemma-4-31b-it,2,yes,1,0.7,48.3,"Hi Alice, the light is orange because the Meeting Room Occupied rule triggered due to motion being detected in the room. You might have expected the light to be blue since it is currently rainy and within the lunch hour, but the occupancy rule took priority over the Rain at lunch rule."
+TC1,Meeting room not occupied,S,C3,P1,zero-shot,gemma-4-31b-it,3,no,0,0.55,51.7,The light is orange because the Meeting Room Occupied rule fired due to motion being detected in the room. The Meeting room not occupied rule did not fire because the room is currently detected as occupied rather than clear.
+TC1,Rain at lunch,H,C3,P2,few-shot,gemma-4-31b-it,3,yes,1,0.7,48.3,"Hi Alice, the light is orange because the Meeting Room Occupied rule triggered due to motion being detected in the room. You might have expected the light to be blue since it is currently rainy and within the lunch hour, but the occupancy rule took priority over the Rain at lunch rule."
+TC1,Meeting room not occupied,S,C3,P1,zero-shot,mistral-medium-3.5-128b,1,no,0,0.4,51.7,"The light turned orange because motion was detected in the meeting room, so the system marked it as occupied. You probably expected it to turn green, which would happen only if the room were empty and the door opened with no motion detected."
+TC1,Meeting room not occupied,S,C3,P2,few-shot,mistral-medium-3.5-128b,1,no,0,0.475,51.7,"Alice, the light turned orange because the system detected motion in the meeting room, triggering the 'Meeting Room Occupied' rule. You might have expected it to stay green, but that only happens when the room is empty and the door is open. Since motion was detected, the light switched to orange to show the room is in use."
+TC1,Meeting room not occupied,S,C3,P1,zero-shot,mistral-medium-3.5-128b,2,no,0,0.4,51.7,"The light turned orange because motion was detected in the meeting room, so the system marked it as occupied. You probably expected it to turn green, which would happen only if the room were empty and the door opened with no motion detected."
+TC1,Meeting room not occupied,S,C3,P2,few-shot,mistral-medium-3.5-128b,2,no,0,0.7,51.7,"Alice, the light turned orange because the system detected motion in the meeting room, triggering the 'Meeting Room Occupied' rule. You might have expected it to stay green, but the 'Meeting room not occupied' rule didn’t fire because the motion sensor reported activity. The orange light simply means the room is currently in use."
+TC1,Meeting room not occupied,S,C3,P1,zero-shot,mistral-medium-3.5-128b,3,no,0,0.775,51.7,"The light turned orange because motion was detected in the meeting room, so the 'Meeting Room Occupied' rule fired. You might have expected it to turn green, but that only happens when there’s no motion in the room and the door is open."
+TC1,Meeting room not occupied,S,C3,P2,few-shot,mistral-medium-3.5-128b,3,no,0,0.55,51.7,"Alice, the light turned orange because the system detected motion in the meeting room, triggering the 'Meeting Room Occupied' rule. You might have expected it to stay green, but that would only happen if the room were empty and the 'Meeting room not occupied' rule fired instead. Since motion was detected, the orange light correctly signals the room is in use."
+TC1,Meeting room not occupied,S,C3,P1,zero-shot,openai-gpt-oss-120b,1,no,0,0.85,51.7,"Alice, the Meeting Room Occupied rule fired because motion was detected while the door was closed, so the system set the status light to orange to show the room is in use. The Meeting room not occupied rule would have turned the light green, but its condition of no motion was not met."
+TC1,Meeting room not occupied,S,C3,P2,few-shot,openai-gpt-oss-120b,1,no,0,0.7,51.7,"Hi Alice, the light is orange because motion was detected in the meeting room, triggering the 'Meeting Room Occupied' rule which sets the status light to orange. If the room had been empty (no motion), the 'Meeting room not occupied' rule would have turned the light green instead."
+TC1,Meeting room not occupied,S,C3,P1,zero-shot,openai-gpt-oss-120b,2,no,0,0.7,51.7,"Alice, the orange light is on because motion was detected in the meeting room, so the 'Meeting Room Occupied' rule fired and set the light to orange to show the room is in use. If no motion had been detected, the 'Meeting room not occupied' rule would have fired instead, turning the light green."
+TC1,Meeting room not occupied,S,C3,P2,few-shot,openai-gpt-oss-120b,2,no,0,0.7,51.7,"Hi Alice, the light is orange because the motion sensor detected activity in the meeting room, triggering the 'Meeting Room Occupied' rule which sets the status light to orange. If the room had been empty (no motion), the 'Meeting room not occupied' rule would have turned the light green instead."
+TC1,Meeting room not occupied,S,C3,P1,zero-shot,openai-gpt-oss-120b,3,no,0,0.85,51.7,"Because motion was detected in the meeting room while the door was closed, the 'Meeting Room Occupied' rule fired and set the status light to orange. The 'Meeting room not occupied' rule would have turned the light green, but it only does so when no motion is detected, which was not the case."
+TC1,Meeting room not occupied,S,C3,P2,few-shot,openai-gpt-oss-120b,3,no,0,0.55,51.7,"Hi Alice, the light is orange because the Meeting Room Occupied rule fired – motion was detected in the meeting room, so the rule set the status light to orange. If the room had been empty, the Meeting Room Not Occupied rule would have turned the light green instead."
+TC2,Rain at Lunch,H,C1,P1,zero-shot,deepseek-v4-flash-0731,1,yes,1,0.7,79.3,"Bob, the light turned orange because the meeting room is currently occupied — the door is closed and motion was detected inside. The blue light you expected only happens when it's raining at lunchtime, but that rule didn't apply here because the room's occupancy took priority. So the orange light is simply telling you that someone is using the meeting room right now."
+TC2,Rain at Lunch,H,C1,P2,few-shot,deepseek-v4-flash-0731,1,yes,1,0.55,79.3,"Hi Bob, the light turned orange because the meeting room is currently occupied — the system detected someone in the room and that's what triggers the orange light. The rain rule you might have expected didn't apply here, because that rule only changes the light to blue during lunch hours, and the room being occupied takes priority. So the orange light simply means the room is in use right now."
+TC2,Rain at Lunch,H,C1,P1,zero-shot,deepseek-v4-flash-0731,2,yes,1,0.7,79.3,"Bob, the light turned orange because the meeting room is currently occupied — the door is closed and motion was detected inside. The rain rule you were expecting only changes the light to blue when it's raining at lunchtime, but the room being occupied takes priority and sets the light to orange instead."
+TC2,Rain at Lunch,H,C1,P2,few-shot,deepseek-v4-flash-0731,2,yes,1,0.7,79.3,"Hi Bob, the light turned orange because the meeting room is occupied — the system detected someone in the room, which triggers the orange light. It wasn't because of the rain, even though it is rainy right now. The rain rule only changes the light to blue between 11 am and 1 pm, but the room being occupied takes priority and set it to orange instead."
+TC2,Rain at Lunch,H,C1,P1,zero-shot,deepseek-v4-flash-0731,3,yes,1,0.7,79.3,"Bob, the light is orange because the meeting room is currently occupied — the door is closed and motion was detected inside, which triggers the ""Meeting Room Occupied"" rule. The rain rule you were expecting only changes the light to blue if it's raining at lunchtime, but the room being occupied takes priority and overrides that. So even though it's rainy outside, the orange light is telling you the room is in use right now."
+TC2,Rain at Lunch,H,C1,P2,few-shot,deepseek-v4-flash-0731,3,yes,1,0.55,79.3,"Hi Bob, the light turned orange because the system detected that the meeting room was occupied — the door was closed and motion was detected inside, which triggered the ""Meeting Room Occupied"" rule. The rain rule you might have expected didn't fire because it only changes the light color between 11 am and 1 pm, and while it is rainy right now, the room occupancy signal took priority in this situation."
+TC2,Rain at Lunch,H,C1,P1,zero-shot,gemma-4-31b-it,1,yes,1,0.55,79.3,"The light is orange because the system detected that the meeting room is currently occupied. Although it is raining during lunch, the occupancy rule took priority over the weather alert."
+TC2,Rain at Lunch,H,C1,P2,few-shot,gemma-4-31b-it,1,yes,1,0.6,79.3,"Hi Bob, the light turned orange because the system detected that the meeting room was occupied. It didn't turn blue as you expected because, although it was lunchtime, the weather forecast wasn't set to rainy at the time."
+TC2,Rain at Lunch,H,C1,P1,zero-shot,gemma-4-31b-it,2,yes,1,0.55,79.3,"The light is orange because the system detected that the meeting room is currently occupied. Although it is raining during lunch, the occupancy rule took priority over the weather alert."
+TC2,Rain at Lunch,H,C1,P2,few-shot,gemma-4-31b-it,2,yes,1,0.6,79.3,"S-C (the system)
+  front_door_lock = unlocked
+  hallway_motion = detected
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+기로
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  자, 이제 시작해볼까요?
+
+먼저, **'사실(Fact)'**과 **'포일(Foil)'**을 명확히 구분해 보겠습니다.
+
+*   **사실(Fact):** 회의실 상태 표시등이 **주황색**으로 켜졌습니다. (이유: 'Meeting room occupied' 규칙이 실행됨)
+*   **포일(Foil):** 사용자는 표시등이 **파란색**으로 켜질 것이라고 예상했습니다. (이유: 'Rain at Lunch' 규칙이 실행될 것이라 생각함)
+
+이제 **왜 'Rain at Lunch'가 아니라 'Meeting room occupied'가 실행되었는지**를 분석하겠습니다.
+
+1.  **'Meeting room occupied' (실행된 규칙):**
+    *   트리거: `Contact Sensor Meeting Room Opening`이 `off` (문이 닫힘) $\rightarrow$ **충족** (시스템 상태: `meeting_room_door = closed`)
+    *   조건: `Occupancy of meeting room`이 `Detected` $\rightarrow$ **충족** (시스템 상태: `meeting_room_motion = detected`)
+    *   결과: 표시등 주황색 $\rightarrow$ **실행됨**
+
+2.  **'Rain at Lunch' (사용자가 기대한 규칙):**
+    *   트리거: `Forecast Xmart-Lab`이 `rainy` $\rightarrow$ **충족** (시스템 상태: `weather = rainy`)
+    *   조건: `Time between 11 am and 1 pm` $\rightarrow$ **충족** (시스템 상태: `clock = 12:10`)
+    *   결과: 표시등 파란색 $\rightarrow$ **실행되지 않음**
+
+**분석 결과:** 두 규칙의 조건이 모두 충족되었습니다. 하지만 시스템은 'Meeting room occupied'를 먼저 실행하여 주황색으로 설정했습니다. (일반적으로 규칙 기반 시스템에서는 우선순위나 트리거 순서에 따라 결정됩니다.)
+
+**대상자 분석:**
+*   이름: Bob
+*   역할: COWORKER
+*   기술 수준: Ntch (비기술자) $\rightarrow$ 일상적인 쉬운 언어 사용, 내부 식별자(entity_id 등) 제외.
+
+---
+
+**최종 답변:**
+
+Hi Bob, the light turned orange because the system detected that the meeting room is currently occupied. Although it is raining during lunch hours, the occupancy sensor took priority, which is why the light didn't turn blue as you expected."
+TC2,Rain at Lunch,H,C1,P1,zero-shot,gemma-4-31b-it,3,yes,1,0.55,79.3,The meetingS meeting room status light is orange because the system detected that the room is currently occupied. It didn't turn blue for the rain forecast because the occupancy rule took priority over the weather setting.
+TC2,Rain at Lunch,H,C1,P2,few-shot,gemma-4-31b-it,3,no,0,0.0,79.3,"I am ready. Please provide the scenario details (Explainee, System State, Active Rules, Fact, Foil, and Question), and I will generate the contrastive explanation following the specified technicality levels and constraints."
+TC2,Rain at Lunch,H,C1,P1,zero-shot,mistral-medium-3.5-128b,1,yes,1,0.7,79.3,"The meeting room light turned orange because the room is currently occupied, as the door is closed and motion is detected inside. The rain at lunch rule didn’t activate because it only changes the light to blue when it’s actually raining between 11 am and 1 pm, but the room’s occupancy takes priority in this case."
+TC2,Rain at Lunch,H,C1,P2,few-shot,mistral-medium-3.5-128b,1,yes,1,0.55,79.3,"Hi Bob, the light turned orange because the system detected motion in the meeting room while the door was closed, so it followed the ""Meeting Room Occupied"" rule. It didn't turn blue because the ""Rain at Lunch"" rule only works between 11 am and 1 pm, and it was 12:10 — but the room's occupancy took priority over the weather."
+TC2,Rain at Lunch,H,C1,P1,zero-shot,mistral-medium-3.5-128b,2,yes,1,0.7,79.3,"The meeting room light turned orange because the room is currently occupied, as the door is closed and motion is detected inside. The rain at lunch rule didn’t activate because it only changes the light to blue when it’s actually raining between 11 am and 1 pm, but the room’s occupancy takes priority in this case."
+TC2,Rain at Lunch,H,C1,P2,few-shot,mistral-medium-3.5-128b,2,yes,1,0.55,79.3,"Hi Bob, the light turned orange because the system detected motion in the meeting room while the door was closed, so it followed the ""Meeting Room Occupied"" rule. It didn't turn blue because the ""Rain at Lunch"" rule only works between 11 am and 1 pm, and it was 12:10 — but the room's occupancy took priority over the weather."
+TC2,Rain at Lunch,H,C1,P1,zero-shot,mistral-medium-3.5-128b,3,yes,1,0.7,79.3,"The meeting room light turned orange because the room is currently occupied, as the door is closed and motion is detected inside. The rain at lunch rule didn’t activate because it only changes the light to blue when it’s actually raining during lunchtime, but the room’s occupancy takes priority in this case."
+TC2,Rain at Lunch,H,C1,P2,few-shot,mistral-medium-3.5-128b,3,yes,1,0.55,79.3,"Hi Bob, the light turned orange because the system detected motion in the meeting room while the door was closed, so it followed the ""Meeting Room Occupied"" rule. It didn't turn blue because the ""Rain at Lunch"" rule only works between 11 am and 1 pm, and it was 12:10—so the timing was right, but the room's occupancy took priority."
+TC2,Rain at Lunch,H,C1,P1,zero-shot,openai-gpt-oss-120b,1,yes,1,0.7,79.3,"The light turned orange because the system saw that the meeting room is currently occupied – the door is closed and motion is detected – and the rule that sets the light to orange for an occupied room took effect. Even though it’s rainy and it’s lunchtime, that occupancy rule has priority over the weather‑based rule that would have made the light blue."
+TC2,Rain at Lunch,H,C1,P2,few-shot,openai-gpt-oss-120b,1,no,0,0.65,79.3,"Hi Bob, the light turned orange because the system detected that the meeting room was occupied – the door sensor went to “closed” and motion was detected, which triggered the “Meeting Room Occupied” rule that sets the light to orange. The “Rain at Lunch” rule didn’t run, since its trigger is based on a change in the weather forecast and the system only responded to the occupancy event at that moment. So the orange color reflects the room being in use, not the rainy weather."
+TC2,Rain at Lunch,H,C1,P1,zero-shot,openai-gpt-oss-120b,2,yes,1,0.7,79.3,"Bob, the light is orange because the system saw that the meeting room is occupied – the door is closed and motion was detected – and that triggered the “Meeting Room Occupied” rule which sets the light to orange. Even though it’s rainy at lunch, the occupancy rule takes priority, so the weather‑based rule that would turn the light blue didn’t run."
+TC2,Rain at Lunch,H,C1,P2,few-shot,openai-gpt-oss-120b,2,yes,1,0.75,79.3,"Hi Bob, the light is orange because the system detected that the meeting room was occupied – the motion sensor triggered the occupancy rule, which sets the light to orange. The rain‑at‑lunch rule didn’t run, so its blue colour wasn’t applied; its trigger (the rain forecast for lunch) wasn’t active at that moment."
+TC2,Rain at Lunch,H,C1,P1,zero-shot,openai-gpt-oss-120b,3,yes,1,0.7,79.3,"Because the motion sensor detected that the meeting room is occupied and the door is closed, the “Meeting Room Occupied” rule ran and set the status light to orange. Even though it’s rainy at lunch, the occupancy rule takes priority, so the light stayed orange instead of turning blue."
+TC2,Rain at Lunch,H,C1,P2,few-shot,openai-gpt-oss-120b,3,yes,1,0.55,79.3,"Hi Bob, the light is orange because the system saw that the meeting room was occupied – motion was detected while the door was closed – so the “Meeting Room Occupied” rule ran and set the light to orange. Even though it’s rainy and lunchtime, the occupancy rule takes priority, so the “Rain at Lunch” rule didn’t fire and the light stayed orange."
+TC2,Meeting room not occupied,S,C2,P1,zero-shot,deepseek-v4-flash-0731,1,no,0,0.7,17.2,"Bob, the light is orange because the meeting room is actually occupied right now — the door is closed and motion was detected inside. The system only turns the light green when the room is empty, so since someone is in there, it correctly shows orange instead."
+TC2,Rain at lunch,H,C2,P2,few-shot,deepseek-v4-flash-0731,1,yes,1,0.4,79.3,"Hi Bob, the light turned orange because the system detected that the meeting room was occupied — the door was closed and motion was detected inside, which triggers the ""Meeting Room Occupied"" rule. The rain forecast rule you were expecting didn't fire because the system prioritizes the occupancy signal over the weather forecast when both are active. So the orange light is telling you the room is in use, not that it's raining."
+TC2,Rain at lunch,H,C2,P1,zero-shot,deepseek-v4-flash-0731,2,yes,1,0.7,79.3,"The light turned orange because the meeting room is currently occupied — the door is closed and motion was detected inside, which triggered the ""Meeting Room Occupied"" rule. The rain rule you expected didn't apply because it only changes the light to blue when it's raining at lunchtime, but the room's occupancy status takes priority in this situation."
+TC2,Rain at lunch,H,C2,P2,few-shot,deepseek-v4-flash-0731,2,yes,1,0.55,79.3,"Hi Bob, the light turned orange because the system detected that the meeting room is occupied — the door is closed and motion was detected inside, which triggers the ""Meeting Room Occupied"" rule. The rain forecast rule you might have expected didn't apply here, because that rule only changes the light to blue between 11 am and 1 pm, and it was already overridden by the room occupancy signal. So the orange light is simply telling you someone is using the meeting room right now."
+TC2,Rain at lunch,H,C2,P1,zero-shot,deepseek-v4-flash-0731,3,yes,1,0.7,79.3,"The light turned orange because the meeting room is occupied — the door is closed and motion was detected inside, which triggered the ""Meeting Room Occupied"" rule. The rain rule you expected didn't apply because it only changes the light to blue when it's raining at lunchtime, but the room's occupancy status takes priority in this situation."
+TC2,Rain at lunch,H,C2,P2,few-shot,deepseek-v4-flash-0731,3,yes,1,0.7,79.3,"Hi Bob, the light turned orange because the meeting room is occupied — the system detected someone in the room and that's what triggers the orange light. The rain rule you might have expected didn't apply here, because that one only changes the light to blue when it's raining during lunchtime, and the room being occupied takes priority."
+TC2,Rain at lunch,H,C2,P1,zero-shot,gemma-4-31b-it,1,yes,1,0.55,79.3,"The light is orange because the system detected that the meeting room is currently occupied. Although it is raining during lunch, the occupancy rule took priority over the weather alert."
+TC2,Rain at lunch,H,C2,P2,few-shot,gemma-4-31b-it,1,yes,1,0.7,79.3,"Hi Bob, the light is orange because the system detected that the meeting room is currently occupied. Although it is raining during lunch hours, the rule to turn the light blue was not triggered, and the occupancy status took priority."
+TC2,Rain at lunch,H,C2,P1,zero-shot,gemma-4-31b-it,2,yes,1,0.55,79.3,"The light is orange because the system detected that the meeting room is currently occupied. Although it is raining during lunch, the room occupancy takes priority over the weather alert."
+TC2,Rain at lunch,H,C2,P2,few-shot,gemma-4-31b-it,2,yes,1,0.7,79.3,"Hi Bob, the light is orange because the system detected that the meeting room is currently occupied. Although it is raining during lunch hours, the rule to turn the light blue was not triggered, and the occupancy status took priority."
+TC2,Rain at lunch,H,C2,P1,zero-shot,gemma-4-31b-it,3,yes,1,0.55,79.3,The meeting room status light is orange because the system detected that the room is currently occupied. It did not turn blue for the rain forecast because the occupancy rule took priority over the weather setting.
+TC2,Rain at lunch,H,C2,P2,few-shot,gemma-4-31b-it,3,yes,1,0.7,79.3,"Hi Bob, the light is orange because the system detected that the meeting room is currently occupied. Although it is raining during lunch hours, the rule to turn the light blue was not triggered, and the occupancy status took priority."
+TC2,Meeting room not occupied,S,C2,P1,zero-shot,mistral-medium-3.5-128b,1,no,0,0.625,17.2,"The meeting room light turned orange because the room is currently occupied—its door is closed and motion is detected inside. Since the room is in use, the system follows the rule to show it as occupied with an orange light instead of green."
+TC2,Meeting room not occupied,S,C2,P2,few-shot,mistral-medium-3.5-128b,1,no,0,0.7,17.2,"Hi Bob, the light turned orange because the system detected motion in the meeting room while the door was closed, which triggered the ""Meeting Room Occupied"" rule. You expected it to turn green, but that only happens when the room is empty and the door is open — neither of which was true just now."
+TC2,Meeting room not occupied,S,C2,P1,zero-shot,mistral-medium-3.5-128b,2,no,0,0.7,17.2,"The meeting room light turned orange because the door is closed and motion is detected inside, meaning the room is occupied. You expected it to turn green, but that only happens when the room is empty and the door is open."
+TC2,Meeting room not occupied,S,C2,P2,few-shot,mistral-medium-3.5-128b,2,no,0,0.7,17.2,"Hi Bob, the light turned orange because the system detected motion in the meeting room while the door was closed, so it triggered the ""Meeting Room Occupied"" rule. You expected it to turn green, but that only happens when the room is empty and the door is open — neither of which was true just now."
+TC2,Meeting room not occupied,S,C2,P1,zero-shot,mistral-medium-3.5-128b,3,no,0,0.7,17.2,"The meeting room light turned orange because the room is currently occupied—its door is closed and motion is detected inside. Since the room is in use, the system follows the rule to show an orange light instead of green, which would only appear if the room were empty."
+TC2,Meeting room not occupied,S,C2,P2,few-shot,mistral-medium-3.5-128b,3,no,0,0.7,17.2,"Hi Bob, the light turned orange because the system detected motion in the meeting room while the door was closed, so it triggered the ""Meeting Room Occupied"" rule. You expected it to turn green, but that only happens when the room is empty and the door is open — neither of which was true just now."
+TC2,Rain at lunch,H,C2,P1,zero-shot,openai-gpt-oss-120b,1,yes,1,0.7,79.3,"Because the door was closed and motion was detected, the system treated the meeting room as occupied and ran the rule that sets the status light to orange. Even though it was rainy at lunch, the occupancy rule takes priority, so the light stayed orange instead of turning blue."
+TC2,Meeting room not occupied,S,C2,P2,few-shot,openai-gpt-oss-120b,1,no,0,1.0,17.2,"Hi Bob, the light is orange because the system detected the meeting‑room door closed and motion inside, which matches the “Meeting Room Occupied” rule. The “Meeting room not occupied” rule only fires when the door is open and there’s no motion, so its green‑light condition wasn’t met. That’s why you see orange instead of green."
+TC2,Meeting room not occupied,S,C2,P1,zero-shot,openai-gpt-oss-120b,2,no,0,0.85,17.2,"Bob, the light is orange because the system detected motion in the meeting room while the door was closed, which matches the condition for the “room occupied” rule. Since motion was present, the “room not occupied” rule (which requires no motion) didn’t apply, so the green light wasn’t triggered."
+TC2,Rain at lunch,H,C2,P2,few-shot,openai-gpt-oss-120b,2,yes,1,0.55,79.3,"Hi Bob, the light turned orange because the system detected that the meeting room was occupied and the “Meeting Room Occupied” rule— which sets the light to orange— was triggered. Even though it was raining at lunch, the rain‑at‑lunch rule didn’t fire because the occupancy rule takes precedence when the room is in use."
+TC2,Rain at lunch,H,C2,P1,zero-shot,openai-gpt-oss-120b,3,yes,1,0.7,79.3,"Because the system detected that the meeting room was occupied (the door was closed and motion was sensed), the “meeting room occupied” rule ran and set the status light to orange. That rule overrides the weather‑based rule, so even though it was rainy at lunch, the light stayed orange instead of turning blue."
+TC2,Rain at lunch,H,C2,P2,few-shot,openai-gpt-oss-120b,3,yes,1,0.7,79.3,"Hi Bob, the light turned orange because the system saw that the meeting room was occupied – the door was closed and motion was detected – and the rule for an occupied room set the light to orange. Even though it was rainy at lunch, the rule that would change the light to blue only runs when no other rule has already set the light, so it didn’t override the occupancy rule. That’s why you see orange instead of blue."
+TC2,Meeting room not occupied,S,C3,P1,zero-shot,deepseek-v4-flash-0731,1,no,0,0.7,17.2,"The light is orange because the meeting room is currently occupied, as motion was detected and the door is closed. If the room were empty, the light would have turned green instead, but since motion was detected, the system kept it orange to show the room is in use."
+TC2,Meeting room not occupied,S,C3,P2,few-shot,deepseek-v4-flash-0731,1,no,0,0.55,17.2,"Hi Bob, the light is orange because the system detected motion in the meeting room, which means it's occupied. If the room had been empty, the light would have turned green instead. Since motion was detected, the orange light is the correct signal that the room is in use."
+TC2,Meeting room not occupied,S,C3,P1,zero-shot,deepseek-v4-flash-0731,2,no,0,0.7,17.2,"The light is orange because the meeting room is currently occupied, as motion was detected and the door is closed. If the room were empty, the light would have turned green instead, but since it's in use, the orange light is showing you that the room is taken."
+TC2,Meeting room not occupied,S,C3,P2,few-shot,deepseek-v4-flash-0731,2,no,0,0.7,17.2,"Hi Bob, the light is orange because the system detected motion in the meeting room, which means the room is occupied. The rule that turns the light green only runs when there's no motion in the room, so since someone is in there, the orange light is the correct signal. If the room were empty, the light would have turned green instead."
+TC2,Meeting room not occupied,S,C3,P1,zero-shot,deepseek-v4-flash-0731,3,no,0,0.55,17.2,"The light is orange because the meeting room is currently occupied — motion was detected inside. It would have turned green only if the room were empty and the door had been opened, but since someone is in there, the system correctly shows it as in use."
+TC2,Meeting room not occupied,S,C3,P2,few-shot,deepseek-v4-flash-0731,3,no,0,0.55,17.2,"Hi Bob, the light is orange because the system detected motion in the meeting room, which means the room is occupied. If the room had been empty, the light would have turned green instead. Since motion was detected, the 'Meeting room occupied' rule fired and set the light to orange."
+TC2,Meeting room not occupied,S,C3,P1,zero-shot,gemma-4-31b-it,1,no,0,0.55,17.2,"The light is orange because motion was detected in the meeting room, indicating it is currently occupied. It would have turned green only if the room were empty and the door had been opened."
+TC2,Rain at lunch,H,C3,P2,few-shot,gemma-4-31b-it,1,yes,1,0.7,79.3,"Hi Bob, the light is orange because the system detected motion in the meeting room, which indicates it is currently occupied. Although it is raining during lunch hours, the occupancy rule took priority over the rain alert, so the light shows the room is in use rather than turning blue for the weather."
+TC2,Meeting room not occupied,S,C3,P1,zero-shot,gemma-4-31b-it,2,no,0,0.55,17.2,"The light is orange because motion was detected in the meeting room, indicating it is currently occupied. It would have turned green only if the room were empty and the door had been opened."
+TC2,Rain at lunch,H,C3,P2,few-shot,gemma-4-31b-it,2,yes,1,0.7,79.3,"Hi Bob, the light is orange because the system detected that the meeting room is currently occupied. You might have expected it to be blue since it's raining during lunch time, but the rule for the occupied room took priority over the weather alert."
+TC2,Meeting room not occupied,S,C3,P1,zero-shot,gemma-4-31b-it,3,no,0,0.55,17.2,"The light is orange because motion was detected in the meeting room, indicating it is currently occupied. It would have turned green only if the room were empty and the door had been opened."
+TC2,Rain at lunch,H,C3,P2,few-shot,gemma-4-31b-it,3,yes,1,0.7,79.3,"Hi Bob, the light is orange because the system detected motion in the meeting room, which indicates it is currently occupied. Although it is raining during lunch hours, the occupancy rule took priority over the rain alert, so the light shows the room is in use rather than turning blue for the weather."
+TC2,Meeting room not occupied,S,C3,P1,zero-shot,mistral-medium-3.5-128b,1,no,0,0.55,17.2,"The light is orange because the meeting room is currently in use—motion was detected inside. You probably expected it to be green, which would mean the room is free, but since the room is occupied, the system turned it orange instead."
+TC2,Meeting room not occupied,S,C3,P2,few-shot,mistral-medium-3.5-128b,1,no,0,0.7,17.2,"Hi Bob, the light is orange because the system detected motion in the meeting room, which means it's currently occupied. You might have expected it to be green, but that only happens when there's no motion detected in the room. Since someone is inside, the light stays orange to show the room is in use."
+TC2,Meeting room not occupied,S,C3,P1,zero-shot,mistral-medium-3.5-128b,2,no,0,0.55,17.2,"The light is orange because the meeting room is currently in use. You probably expected it to be green, which would mean the room is free, but since motion was detected inside, the system turned it orange instead."
+TC2,Meeting room not occupied,S,C3,P2,few-shot,mistral-medium-3.5-128b,2,no,0,0.7,17.2,"Hi Bob, the light is orange because the system detected motion in the meeting room, which means it's currently occupied. You might have expected it to be green, but that only happens when there's no motion detected in the room. Since someone is inside, the light stays orange to show the room is in use."
+TC2,Meeting room not occupied,S,C3,P1,zero-shot,mistral-medium-3.5-128b,3,no,0,0.55,17.2,"The light is orange because the meeting room is currently in use—motion was detected inside. You might have expected it to be green, which would only happen if the room were empty and the door opened with no motion detected."
+TC2,Meeting room not occupied,S,C3,P2,few-shot,mistral-medium-3.5-128b,3,no,0,0.7,17.2,"Hi Bob, the light is orange because the system detected motion in the meeting room, which means it's currently occupied. You might have expected it to be green, but that only happens when there's no motion detected in the room. Since someone is inside, the light stays orange to show the room is in use."
+TC2,Meeting room not occupied,S,C3,P1,zero-shot,openai-gpt-oss-120b,1,no,0,0.7,17.2,"The light is orange because motion was detected in the meeting room, so the system considered the room occupied and applied the rule that sets the status light to orange. If there had been no motion, the 'Meeting room not occupied' rule would have turned the light green instead."
+TC2,Meeting room not occupied,S,C3,P2,few-shot,openai-gpt-oss-120b,1,no,0,0.55,17.2,"Hi Bob, the light is orange because the system detected motion in the meeting room, so the occupied rule set the status light to orange. If the room had been empty, the Meeting room not occupied rule would have turned the light green instead."
+TC2,Rain at lunch,H,C3,P1,zero-shot,openai-gpt-oss-120b,2,yes,1,0.7,79.3,"The orange light shows that the system detected motion in the meeting room, so the 'Meeting Room Occupied' rule turned the light orange. The rain‑at‑lunch rule would have made the light blue, but it only applies when the room is not in use, and because motion was detected, that rule did not fire."
+TC2,Meeting room not occupied,S,C3,P2,few-shot,openai-gpt-oss-120b,2,no,0,0.7,17.2,"Hi Bob, the orange light means the system detected movement in the meeting room, so the 'Meeting Room Occupied' rule turned the light orange. If no motion had been detected, the 'Meeting room not occupied' rule would have set the light to green instead."
+TC2,Meeting room not occupied,S,C3,P1,zero-shot,openai-gpt-oss-120b,3,no,0,0.7,17.2,"The light is orange because motion was detected in the meeting room, so the 'Meeting Room Occupied' rule activated. The rule that would have turned the light green only runs when there is no motion, which wasn't true at that moment."
+TC2,Meeting room not occupied,S,C3,P2,few-shot,openai-gpt-oss-120b,3,no,0,0.7,17.2,"Hi Bob, the light is orange because the system detected motion in the meeting room, meaning the room is occupied, and the occupied‑room rule set the light to orange. If no motion had been detected, the ‘not occupied’ rule would have turned the light green instead."
+TC3,Meeting Room Not Occupied,H,C1,P1,zero-shot,deepseek-v4-flash-0731,1,yes,1,0.7,82.8,"Alice, the light stayed off because the ""Meeting Room Not Occupied"" rule didn't fire — it requires the meeting room door to be closed (contact sensor ""on""), but the door was open at the time. Since that condition wasn't met, no rule activated, so the status light remained off."
+TC3,Meeting Room Not Occupied,H,C1,P2,few-shot,deepseek-v4-flash-0731,1,yes,1,0.7,82.8,"Alice, the Meeting Room Not Occupied rule didn't fire because its trigger condition wasn't met — the rule only activates when the contact sensor on the meeting room door reports it as closed, but the door was actually open at the time. Since the door sensor never sent that 'closed' signal, the rule never evaluated and the status light stayed off. The light will turn green once the door is closed and the room is confirmed empty."
+TC3,Meeting Room Not Occupied,H,C1,P1,zero-shot,deepseek-v4-flash-0731,2,yes,1,0.6,82.8,"Alice, the light stayed off because the ""Meeting Room Not Occupied"" rule didn't fire. That rule requires the contact sensor on the meeting room door to be open, but the door was actually closed at the time, so the trigger condition wasn't met. Since no other rule's conditions were satisfied either, the status light remained off."
+TC3,Meeting Room Not Occupied,H,C1,P2,few-shot,deepseek-v4-flash-0731,2,yes,1,0.7,82.8,"Alice, the Meeting Room Not Occupied rule didn't fire because its trigger condition wasn't met — the rule only activates when the contact sensor on the door reports it's closed, but the door was actually open at the time. Since the trigger never occurred, the rule never evaluated, so the status light stayed off instead of turning green."
+TC3,Meeting Room Not Occupied,H,C1,P1,zero-shot,deepseek-v4-flash-0731,3,no,0,0.85,82.8,"Alice, the light stayed off because the ""Meeting Room Not Occupied"" rule didn't fire — it requires the meeting room door to be open, which it was, but it also needs the motion sensor to be clear, which it was. However, the rule's trigger condition wasn't met, so the automation didn't activate. Since no other rule applied to turn the light on, it remained off."
+TC3,Meeting Room Not Occupied,H,C1,P2,few-shot,deepseek-v4-flash-0731,3,yes,1,0.7,82.8,"Alice, the Meeting Room Not Occupied rule didn't fire because its trigger condition wasn't met — the rule only activates when the contact sensor on the meeting room door reports that the door is closed, but the sensor read 'open' at the time. Since the door was open, the rule never evaluated, so the status light stayed off. The light will turn green once the door is closed and the room is empty."
+TC3,Meeting Room Not Occupied,H,C1,P1,zero-shot,gemma-4-31b-it,1,no,0,0.85,82.8,"The Meeting Room Status Light remained off because no automation rule was triggered. Although the conditions for the ""Meeting room not occupied"" rule were met, the required trigger—the Contact Sensor Meeting Room Opening—did not occur."
+TC3,Meeting Room Not Occupied,H,C1,P2,few-shot,gemma-4-31b-it,1,no,0,0.875,82.8,"Alice, the Meeting Room Not Occupied rule did not fire because the Contact Sensor Meeting Room Opening was already in the 'on' state, meaning the trigger event did not occur. Since the door was already open, the system didn't trigger the rule to turn the Meeting Room Status Light green, even though there was no motion detected in the room."
+TC3,Meeting Room Not Occupied,H,C1,P1,zero-shot,gemma-4-31b-it,2,no,0,0.85,82.8,"The Meeting Room Status Light remained off because the ""Meeting Room Not Occupied"" rule did not fire. Although the room was not occupied, the Contact Sensor Meeting Room Opening trigger was not activated to initiate the rule."
+TC3,Meeting Room Not Occupied,H,C1,P2,few-shot,gemma-4-31b-it,2,no,0,0.875,82.8,"Alice, the Meeting Room Not Occupied rule did not fire because the Contact Sensor Meeting Room Opening was already in the 'on' state, meaning the trigger event did not occur. Since the door was already open, the system didn't trigger the rule to turn the Meeting Room Status Light green, even though there was no motion detected in the room."
+TC3,Meeting Room Not Occupied,H,C1,P1,zero-shot,gemma-4-31b-it,3,no,0,0.85,82.8,"Alice, the Meeting Room Status Light remained off because the ""Meeting room not occupied"" rule did not fire. Although the room is clear, the rule requires the Contact Sensor Meeting Room Opening to be on, which was not triggered."
+TC3,Meeting Room Not Occupied,H,C1,P2,few-shot,gemma-4-31b-it,3,yes,1,0.75,82.8,"Hi Alice, the Meeting Room Not Occupied rule didn't fire because its trigger was not met. While the room was clear, the Contact Sensor Meeting Room Opening was not in the 'on' state required to start the rule, so the status light remained off."
+TC3,Meeting Room Not Occupied,H,C1,P1,zero-shot,mistral-medium-3.5-128b,1,yes,1,0.7,82.8,"The meeting room door is open and no motion is detected, but the ""Meeting Room Not Occupied"" rule didn’t fire because the system clock is at 08:00, outside its expected trigger window. Since no other rule matches the current conditions, the status light stays off."
+TC3,Meeting Room Not Occupied,H,C1,P2,few-shot,mistral-medium-3.5-128b,1,yes,1,0.7,82.8,"Alice, the Meeting Room Not Occupied rule didn’t fire because its trigger condition wasn’t met — the door sensor was open, but the rule only activates when the door is closed. Since no other rule matched the current state, the status light stayed off."
+TC3,Meeting Room Not Occupied,H,C1,P1,zero-shot,mistral-medium-3.5-128b,2,yes,1,0.7,82.8,"The meeting room door is open and no motion is detected, but the ""Meeting Room Not Occupied"" rule didn’t fire because the system clock is at 08:00, outside its expected trigger window. Since no other rule matches the current conditions, the status light stays off."
+TC3,Meeting Room Not Occupied,H,C1,P2,few-shot,mistral-medium-3.5-128b,2,yes,1,0.7,82.8,"Alice, the Meeting Room Not Occupied rule didn't fire because its trigger condition wasn't met — the door sensor was open, but the rule only activates when the door is closed. Since the door was open and no motion was detected, the system didn't turn the light green. The light stayed off because no other rule's conditions were satisfied at that time."
+TC3,Meeting Room Not Occupied,H,C1,P1,zero-shot,mistral-medium-3.5-128b,3,yes,1,0.7,82.8,"The meeting room door is open and no motion is detected, but the ""Meeting Room Not Occupied"" rule didn’t fire because the system clock is at 08:00, outside its expected trigger window. Since no other rule matches the current conditions, the status light stays off."
+TC3,Meeting Room Not Occupied,H,C1,P2,few-shot,mistral-medium-3.5-128b,3,yes,1,0.575,82.8,"Alice, the Meeting Room Not Occupied rule didn’t fire because its trigger condition wasn’t met — the door sensor reported the meeting room as open, but the rule only activates when the door is closed. Since the door was open and no motion was detected, the system didn’t have the required trigger to turn the status light green."
+TC3,Meeting Room Not Occupied,H,C1,P1,zero-shot,openai-gpt-oss-120b,1,no,0,0.85,82.8,"The “Meeting room not occupied” rule only activates when the Contact Sensor Meeting Room Opening changes to the “on” state, and at 08:00 the door was already open, so no trigger occurred. Because the rule never fired, the Meeting Room Status Light remained off."
+TC3,Meeting Room Not Occupied,H,C1,P2,few-shot,openai-gpt-oss-120b,1,no,0,0.85,82.8,"Hi Alice, the light stayed off because none of the automation rules were activated at 08:00. The “Meeting Room Not Occupied” rule only runs when the door sensor registers a change to “on” (door opened) and then sees no motion, but the door was already open and no new trigger occurred, so the rule never evaluated. Since no rule fired, the status light remained off."
+TC3,Meeting Room Not Occupied,H,C1,P1,zero-shot,openai-gpt-oss-120b,2,no,0,0.85,82.8,"The “Meeting Room Not Occupied” rule only activates when the door sensor changes to “on” (i.e., the door opens) and then detects no motion, but at 08:00 the door was already open so the trigger didn’t fire. Because none of the other rules had their triggers satisfied either, the status‑light stayed off."
+TC3,Meeting Room Not Occupied,H,C1,P2,few-shot,openai-gpt-oss-120b,2,no,0,0.85,82.8,"Hi Alice, the light stayed off because the “Meeting Room Not Occupied” rule never triggered – at 08:00 the door was already open, so the contact sensor didn’t generate a new “on” event and the rule requires that trigger to fire. Since no other rule matched the current time and conditions, no automation ran and the status light remained off."
+TC3,Meeting Room Not Occupied,H,C1,P1,zero-shot,openai-gpt-oss-120b,3,no,0,0.85,82.8,"The “Meeting Room Not Occupied” rule didn’t run because its trigger – the contact sensor for the meeting‑room door – wasn’t activated at that moment (the door was already open), so the automation never fired. Since none of the other active rules match the current state (08:00, sunny, no motion), no rule changed the status light, leaving it off."
+TC3,Meeting Room Not Occupied,H,C1,P2,few-shot,openai-gpt-oss-120b,3,yes,1,0.75,82.8,"Hi Alice, the light stayed off because the “Meeting Room Not Occupied” rule never triggered – the contact sensor for the meeting‑room door didn’t report the required “on” state, so the rule’s condition wasn’t satisfied. Since no other rule matched at 08:00, the system had nothing to change the light, leaving it off."
+TC3,Meeting room not occupied,H,C2,P1,zero-shot,deepseek-v4-flash-0731,1,no,0,0.85,82.8,"Alice, the ""Meeting room not occupied"" rule didn't fire because, although the door contact sensor was open, the system requires the motion sensor to be clear as well—which it was—but the rule's trigger condition wasn't fully met at that moment. Since the rule's preconditions weren't satisfied, no automation activated, leaving the status light off."
+TC3,Meeting room not occupied,H,C2,P2,few-shot,deepseek-v4-flash-0731,1,yes,1,0.7,82.8,"Alice, the light stayed off because the ""Meeting room not occupied"" rule never fired — its trigger requires the meeting room door to be closed, but the door sensor reported it as open at the time. Since that trigger condition wasn't met, the rule never evaluated and the light never turned green. The system only turns the light green when the door is closed and no motion is detected in the room."
+TC3,Meeting room not occupied,H,C2,P1,zero-shot,deepseek-v4-flash-0731,2,no,0,0.85,82.8,"Alice, the light stayed off because the ""Meeting room not occupied"" rule didn't fire — its trigger requires the contact sensor on the meeting room door to be ""on"" (door open), but the system state shows the door is open, so that part was met. However, the rule's condition ""No Motion in meeting room"" requires the motion sensor to be ""clear,"" which it is, so the rule should have fired — but since no rule fired at all, the system likely didn't register the trigger event at that moment, leaving the light off."
+TC3,Meeting room not occupied,H,C2,P2,few-shot,deepseek-v4-flash-0731,2,no,0,0.85,82.8,"Alice, the light stayed off because the ""Meeting room not occupied"" rule never fired — its trigger requires the meeting room door contact sensor to report ""on"" (door open), and while the door was indeed open, the rule's condition also needs the motion sensor to report ""clear"" (no motion), which it did. However, the rule only evaluates when its trigger event occurs, and at 08:00 the system had not yet received the door-open signal that would have activated the rule. So the status light remained off because the rule's trigger condition was never satisfied at the time of the event."
+TC3,Meeting room not occupied,H,C2,P1,zero-shot,deepseek-v4-flash-0731,3,yes,1,0.75,82.8,"Alice, the light stayed off because the ""Meeting room not occupied"" rule didn't fire, even though the door was open and there was no motion in the room. That rule also requires the contact sensor on the door to be in the ""on"" state, but the system shows the door as open, which means the sensor wasn't in the expected state to trigger the rule. Since that condition wasn't met, no rule activated, so the status light remained off."
+TC3,Meeting room not occupied,H,C2,P2,few-shot,deepseek-v4-flash-0731,3,yes,1,0.7,82.8,"Alice, the ""Meeting room not occupied"" rule didn't fire because its trigger condition wasn't met — the rule only activates when the contact sensor on the meeting room door reports that the door is closed, but at 8:00 AM the door was actually open. Since the trigger never activated, the rule never evaluated its conditions, so the status light stayed off. The light will turn green once the door is closed and no motion is detected in the room."
+TC3,Meeting room not occupied,H,C2,P1,zero-shot,gemma-4-31b-it,1,no,0,0.85,82.8,"The Meeting Room Status Light remained off because the ""Meeting room not occupied"" rule did not fire. Although the room is clear, the rule requires the Contact Sensor Meeting Room Opening to be ""on"" to trigger, and no such trigger event occurred."
+TC3,Meeting room not occupied,H,C2,P2,few-shot,gemma-4-31b-it,1,yes,1,0.75,82.8,"Hi Alice, the Meeting Room Not Occupied rule didn't fire because its trigger was not met. While the room was clear, the Contact Sensor Meeting Room Opening was not in the 'on' state required to start the rule, so the status light remained off."
+TC3,Meeting room not occupied,H,C2,P1,zero-shot,gemma-4-31b-it,2,no,0,0.85,82.8,"Alice, the Meeting Room Status Light remained off because the ""Meeting room not occupied"" rule did not fire. Although the room is clear, the rule requires the Contact Sensor Meeting Room Opening to be on, which was not triggered."
+TC3,Meeting room not occupied,H,C2,P2,few-shot,gemma-4-31b-it,2,yes,1,0.75,82.8,"Hi Alice, the Meeting Room Not Occupied rule didn't fire because its trigger was not met. While the room was clear, the Contact Sensor Meeting Room Opening was not in the 'on' state required to start the rule, so the status light remained off."
+TC3,Meeting room not occupied,H,C2,P1,zero-shot,gemma-4-31b-it,3,no,0,0.85,82.8,"Alice, the Meeting Room Status Light remained off because the ""Meeting room not occupied"" rule did not fire. Although the room is clear, the rule requires the Contact Sensor Meeting Room Opening to be on, which was not triggered."
+TC3,Meeting room not occupied,H,C2,P2,few-shot,gemma-4-31b-it,3,no,0,0.85,82.8,"Alice, the Meeting Room Status Light remained off because the ""Meeting room not occupied"" rule was not triggered. Although there was no motion in the room, the rule requires the Contact Sensor Meeting Room Opening to transition to 'on' to fire, and that trigger event did not occur."
+TC3,Meeting room not occupied,H,C2,P1,zero-shot,mistral-medium-3.5-128b,1,yes,1,0.7,82.8,"The meeting room door is open and no motion is detected, but the ""Meeting room not occupied"" rule didn’t fire because the system clock is at 08:00, which doesn’t match its trigger conditions. Since no other rule applies right now, the status light stays off."
+TC3,Meeting room not occupied,H,C2,P2,few-shot,mistral-medium-3.5-128b,1,yes,1,0.7,82.8,"Alice, the Meeting Room Not Occupied rule didn’t fire because its trigger condition wasn’t met — the door sensor was open, but the rule only activates when the door is closed. Since no other rule matched the current state, the status light stayed off."
+TC3,Meeting room not occupied,H,C2,P1,zero-shot,mistral-medium-3.5-128b,2,yes,1,0.7,82.8,"The meeting room door is open and no motion is detected, but the ""Meeting room not occupied"" rule requires the door sensor to be *closed* (off) to trigger. Since the door is open, no rule fired, so the status light stayed off."
+TC3,Meeting room not occupied,H,C2,P2,few-shot,mistral-medium-3.5-128b,2,yes,1,0.7,82.8,"Alice, the Meeting Room Not Occupied rule didn’t fire because its trigger condition wasn’t met — the door sensor was open, but the rule only activates when the door is closed. Since no other rule matched the current state, the status light stayed off."
+TC3,Meeting room not occupied,H,C2,P1,zero-shot,mistral-medium-3.5-128b,3,yes,1,0.7,82.8,"The meeting room door is open and no motion is detected, but the ""Meeting room not occupied"" rule didn’t fire because the system clock is at 08:00, outside its expected trigger window. Since no other rule matches the current conditions, the status light stays off."
+TC3,Meeting room not occupied,H,C2,P2,few-shot,mistral-medium-3.5-128b,3,yes,1,0.7,82.8,"Alice, the Meeting Room Not Occupied rule didn’t fire because its trigger condition wasn’t met — the door sensor was open, but the rule only activates when the door is closed (state ""on""). Since the door was open and no motion was detected, the system had no rule to turn the light green, so it stayed off."
+TC3,Meeting room not occupied,H,C2,P1,zero-shot,openai-gpt-oss-120b,1,no,0,0.85,82.8,"The “Meeting room not occupied” rule only activates when the door sensor registers a new “on” (opening) event and then sees no motion; at 08:00 the door was already open and no fresh opening trigger occurred, so the rule never fired. Because the rule didn’t run, the meeting‑room status light stayed off."
+TC3,Meeting room not occupied,H,C2,P2,few-shot,openai-gpt-oss-120b,1,yes,1,0.9,82.8,"Hi Alice, the “Meeting room not occupied” rule didn’t run because its trigger – the Contact Sensor Meeting Room Opening – was not in the required “on” state, so the rule never evaluated even though there was no motion. Since no other rule matched the current conditions, the meeting‑room status light stayed off instead of turning green."
+TC3,Meeting room not occupied,H,C2,P1,zero-shot,openai-gpt-oss-120b,2,yes,1,0.7,82.8,"The light stays off because the “Meeting room not occupied” automation isn’t active – its rule state is null, so even though the door is open and there’s no motion, the system doesn’t evaluate it. Since no other rule’s trigger or condition matches the current state, no automation runs and the status light remains off."
+TC3,Meeting room not occupied,H,C2,P2,few-shot,openai-gpt-oss-120b,2,no,0,0.85,82.8,"Hi Alice, the “Meeting room not occupied” rule didn’t run because its trigger – the contact sensor reporting the door opening (state ‘on’) – wasn’t activated at that moment; the door was already open when the system checked, so no new trigger event occurred. Since the rule never evaluated, the status light stayed off. If the door had just changed state, the rule would have fired and turned the light green."
+TC3,Meeting room not occupied,H,C2,P1,zero-shot,openai-gpt-oss-120b,3,yes,1,0.75,82.8,"Alice, the “Meeting room not occupied” rule only activates when the door sensor’s trigger changes to **on** (indicating a new opening) and the motion sensor is clear. At 08:00 the door sensor was simply **open**, not in the “on” state, so the rule never fired, and none of the other automations applied, leaving the status light off."
+TC3,Meeting room not occupied,H,C2,P2,few-shot,openai-gpt-oss-120b,3,no,0,0.85,82.8,"Hi Alice, the light stayed off because the “Meeting room not occupied” rule never ran – it only triggers when the contact sensor binary_sensor.lumi_lumi_sensor_magnet_aq2_opening_2 reports state ‘on’ (door opened) while motion is clear, and at 08:00 the sensor didn’t register the opening, so the rule’s trigger wasn’t satisfied. Since no other active rule matched the current conditions, nothing changed the status light."
+TC3,Meeting room occupied,S,C3,P1,zero-shot,deepseek-v4-flash-0731,1,no,0,0.85,6.9,"The light is off because no rule fired, even though the meeting room door is open. The 'Meeting room occupied' rule would have turned the light orange, but it requires motion to be detected in the room, and the motion sensor currently shows the room as clear. Since no motion was detected, the system did not trigger that rule, leaving the light off."
+TC3,Meeting room not occupied,H,C3,P2,few-shot,deepseek-v4-flash-0731,1,yes,1,0.9,82.8,"Alice, the status light stayed off because the 'Meeting room not occupied' rule, which would have turned it green, did not fire. This rule requires the meeting room door to be open and no motion detected, but the system did not register the door as open at the time. Since the door sensor didn't trigger, the rule never evaluated, leaving the light off."
+TC3,Meeting room occupied,S,C3,P1,zero-shot,deepseek-v4-flash-0731,2,no,0,0.7,6.9,"The light is off because no rule fired, even though the meeting room door is open. The 'Meeting room occupied' rule would have turned the light orange, but it requires motion to be detected in the room, and the motion sensor shows the room is clear. So, since the room is empty, the system correctly left the light off."
+TC3,Meeting room not occupied,H,C3,P2,few-shot,deepseek-v4-flash-0731,2,yes,1,0.9,82.8,"Alice, the status light remained off because the 'Meeting room not occupied' rule, which would have turned it green, did not fire. This rule requires the meeting room door to be open and no motion detected, but since the door is open and there is no motion, the rule should have triggered. However, no rule fired, so the light stayed off, likely due to a system issue preventing the rule from executing."
+TC3,Meeting room occupied,S,C3,P1,zero-shot,deepseek-v4-flash-0731,3,no,0,0.7,6.9,"The light is off because no rule fired, even though the meeting room door is open. The 'Meeting room occupied' rule would have turned the light orange, but it requires motion to be detected in the room, and the motion sensor currently reports the room as clear. Since the room is empty, the system correctly left the light off."
+TC3,Meeting room not occupied,H,C3,P2,few-shot,deepseek-v4-flash-0731,3,no,0,1.0,82.8,"Alice, the status light remained off because the 'Meeting room not occupied' rule did not fire, even though the meeting room door is open and there is no motion detected. This rule would have turned the light green, but it did not trigger, likely because the system did not register the door opening event as a trigger. The light staying off means the system did not recognize the room as being in a state that required a status change."
+TC3,Meeting room not occupied,H,C3,P1,zero-shot,gemma-4-31b-it,1,no,0,0.725,82.8,"The status light didn't turn green because the Meeting room not occupied rule requires the meeting room door to be opened to trigger. While the door is currently open, the rule was not triggered at the moment the state changed."
+TC3,Meeting room not occupied,H,C3,P2,few-shot,gemma-4-31b-it,1,no,0,0.875,82.8,"Hi Alice, the light didn't turn green because the Meeting room not occupied rule wasn't triggered. While the room is indeed clear of motion, the rule requires the Contact Sensor Meeting Room Opening to be 'on' to trigger, but it was not activated at that time."
+TC3,Meeting room not occupied,H,C3,P1,zero-shot,gemma-4-31b-it,2,no,0,0.725,82.8,"The status light didn't turn green because the Meeting room not occupied rule requires the meeting room door to be opened to trigger. While the door is currently open, the rule was not triggered at the moment the state changed."
+TC3,Meeting room not occupied,H,C3,P2,few-shot,gemma-4-31b-it,2,no,0,0.875,82.8,"Hi Alice, the light didn't turn green because the Meeting room not occupied rule wasn't triggered. While the room was indeed clear of motion, the rule requires the Contact Sensor Meeting Room Opening to be 'on' to trigger, but it was not activated at that time."
+TC3,Meeting room not occupied,H,C3,P1,zero-shot,gemma-4-31b-it,3,no,0,0.875,82.8,"The Meeting room not occupied rule did not fire because the Contact Sensor Meeting Room Opening was not triggered. Although the room was clear, the rule requires the door to be opened at that moment to turn the status light green."
+TC3,Meeting room not occupied,H,C3,P2,few-shot,gemma-4-31b-it,3,no,0,0.95,82.8,"Alice, the status light remained off because the 'Meeting room not occupied' rule was not triggered. Although the room is currently clear of motion, the rule requires the door to be opened to trigger the green light, and the system did not register a new opening event at this time. Since no other rules were active, the light simply stayed in its previous off state."
+TC3,Meeting room not occupied,H,C3,P1,zero-shot,mistral-medium-3.5-128b,1,no,0,0.925,82.8,"The status light stayed off because the meeting room door was open but the system didn’t trigger the rule to turn it green. That rule only fires when the door opens *and* no motion is detected—here, the door was already open, so the trigger condition wasn’t met."
+TC3,Meeting room not occupied,H,C3,P2,few-shot,mistral-medium-3.5-128b,1,yes,1,0.7,82.8,"Alice, the light stayed off because the 'Meeting room not occupied' rule only triggers when the door sensor reports the door as closed. Right now, the door is open, so the rule never evaluated. If the door had been closed with no motion detected, the light would have turned green to show the room is free."
+TC3,Meeting room not occupied,H,C3,P1,zero-shot,mistral-medium-3.5-128b,2,yes,1,1.0,82.8,"The status light stayed off because the rule for turning it green when the meeting room is unoccupied didn’t fire. This rule requires the door to be open and no motion detected, which is currently true, but it may not have been triggered due to a missing or inactive automation setup."
+TC3,Meeting room not occupied,H,C3,P2,few-shot,mistral-medium-3.5-128b,2,yes,1,0.7,82.8,"Alice, the light stayed off because the 'Meeting room not occupied' rule only triggers when the door sensor reports the door as closed. Right now, the door is open, so the rule never evaluated. If the door had been closed with no motion detected, the light would have turned green to show the room is free."
+TC3,Meeting room not occupied,H,C3,P1,zero-shot,mistral-medium-3.5-128b,3,no,0,1.0,82.8,"The status light stayed off because the rule for an unoccupied meeting room only triggers when the door opens *and* no motion is detected. Since the door was already open, the system didn’t recognize this as a new 'unoccupied' state to turn the light green."
+TC3,Meeting room not occupied,H,C3,P2,few-shot,mistral-medium-3.5-128b,3,yes,1,0.7,82.8,"Alice, the light stayed off because the 'Meeting room not occupied' rule only triggers when the door is closed. Right now, the door is open, so the rule didn’t fire. If the door had been closed with no motion detected, the light would have turned green to show the room is free."
+TC3,Meeting room not occupied,H,C3,P1,zero-shot,openai-gpt-oss-120b,1,yes,1,0.7,82.8,"The 'Meeting room not occupied' rule only runs when the meeting‑room contact sensor reports ‘on’ (door closed) and no motion is detected. At 08:00 the door was open, so the trigger didn’t fire and the light stayed off."
+TC3,Meeting room not occupied,H,C3,P2,few-shot,openai-gpt-oss-120b,1,yes,1,0.9,82.8,"Hi Alice, the light stays off because none of the automation rules evaluated true at 08:00. The rule that would have turned the light green – Meeting room not occupied – requires the door contact sensor to be 'on' and no motion, and those conditions were not satisfied, so the rule did not fire and the light remained off."
+TC3,Meeting room not occupied,H,C3,P1,zero-shot,openai-gpt-oss-120b,2,yes,1,0.9,82.8,"The 'Meeting room not occupied' rule would turn the status light green when the door contact sensor reports 'on' (door open) and the motion sensor is clear. At 08:00 the door was open and no motion was detected, but the contact sensor did not report the required 'on' state, so the rule did not fire and the light stayed off."
+TC3,Meeting room not occupied,H,C3,P2,few-shot,openai-gpt-oss-120b,2,no,0,0.85,82.8,"Hi Alice, the status light stayed off because the 'Meeting room not occupied' rule never activated. That rule only runs when the contact sensor reports the door as open (state ""on""), and at 08:00 that trigger was not satisfied, so no rule changed the light."
+TC3,Meeting room not occupied,H,C3,P1,zero-shot,openai-gpt-oss-120b,3,no,0,1.0,82.8,"The 'Meeting room not occupied' rule would have turned the status light green because the door was open and no motion was detected, but its trigger fires only when the door sensor changes to 'on'. Since the door was already open at the time, the trigger did not activate, so no rule fired and the light stayed off."
+TC3,Meeting room not occupied,H,C3,P2,few-shot,openai-gpt-oss-120b,3,no,0,1.0,82.8,"Hi Alice, the Meeting room not occupied rule would have turned the status light green because the door is open and there’s no motion, but that rule didn’t fire, so the light stayed off. The system therefore had no automation to change the light’s state at that moment."
